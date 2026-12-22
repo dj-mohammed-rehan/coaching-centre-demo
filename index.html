@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Coaching Centre, Bhadravathi | PU, NEET and KCET classes</title>
+<meta name="description" content="Demo coaching centre page built as a sample: courses, fees, batch timings, location and a WhatsApp enquiry button. All details are placeholders.">
+<meta property="og:title" content="Demo Coaching Centre, Bhadravathi">
+<meta property="og:description" content="Sample one-page site for a coaching centre: courses, fees, timings, location, WhatsApp enquiry.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e4b3b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23fbfaf7' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#16181a;
+    --muted:#5a636e;
+    --paper:#fbfaf7;
+    --card:#ffffff;
+    --line:#e3dfd7;
+    --green:#1e4b3b;
+    --green-dark:#16382c;
+    --sand:#f2eee6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-0.01em;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .demo-bar{
+    background:var(--ink);color:#f4f1ea;font-size:12.5px;letter-spacing:.02em;
+    padding:9px 0;text-align:center;
+  }
+  .demo-bar strong{font-weight:600}
+  header.site{border-bottom:1px solid var(--line);background:var(--paper)}
+  .site-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 0}
+  .site-contact{width:100%;justify-content:space-between}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand-name{font-family:Georgia,serif;font-size:19px;letter-spacing:-0.01em}
+  .brand-place{font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .site-contact{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .site-phone{font-size:15px;text-decoration:underline;text-decoration-color:#c8c2b6;text-underline-offset:4px;color:var(--ink)}
+  .btn{
+    display:inline-block;background:var(--green);color:#fbfaf7;text-decoration:none;
+    font-size:14.5px;font-weight:600;padding:10px 18px;border:1px solid var(--green);border-radius:3px;
+  }
+  .btn:hover{background:var(--green-dark);border-color:var(--green-dark)}
+  .btn-quiet{background:transparent;color:var(--green);border:1px solid #b9c7c0}
+  .btn-quiet:hover{background:var(--sand);border-color:var(--green);color:var(--green-dark)}
+
+  .hero{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .hero h1{font-size:clamp(29px,5.2vw,48px);line-height:1.14;max-width:24ch}
+  .hero p.lede{font-size:17.5px;color:#333b44;max-width:52ch;margin-top:20px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero-note{font-size:13.5px;color:var(--muted);margin-top:18px}
+
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .section-head h2{font-size:26px}
+  .section-head .hint{font-size:13.5px;color:var(--muted)}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .card{background:var(--card);padding:22px 20px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{font-size:14.5px;color:#404852}
+  .card .meta{font-size:12.5px;color:var(--muted);margin-top:12px;letter-spacing:.03em}
+
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--muted);padding-bottom:12px}
+  th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid #cfc9bf}
+  td.num{text-align:right;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .table-scroll{overflow-x:auto}
+
+  .placeholder-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .ph{
+    border:1px dashed #c8c2b6;background:#f7f4ee;border-radius:3px;
+    min-height:150px;display:flex;align-items:center;justify-content:center;
+    text-align:center;color:#8a8274;font-size:13.5px;padding:18px;
+  }
+  .results-note{font-size:15px;color:#404852;max-width:64ch}
+  .results-note + .results-note{margin-top:12px}
+
+  .split{display:grid;grid-template-columns:1fr;gap:34px}
+  .fact-list{margin:0;padding:0;list-style:none}
+  .fact-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:14px}
+  .fact-list li:last-child{border-bottom:none}
+  .fact-list .k{min-width:110px;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+  .map-link{display:inline-block;margin-top:18px;font-size:15px;color:var(--green);border-bottom:1px solid #b9c7c0;text-decoration:none}
+
+  .cta{background:var(--sand);border-bottom:1px solid var(--line)}
+  .cta-inner{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .cta h2{font-size:24px;max-width:26ch}
+  .cta p{font-size:15px;color:#404852;margin-top:10px;max-width:46ch}
+  .wa-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+  footer{padding:34px 0 46px;font-size:13.5px;color:var(--muted)}
+  footer .foot-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+
+  @media (max-width:619px){
+    th,td{padding:11px 8px}
+    #fees th:nth-child(3),#fees td:nth-child(3){display:none}
+  }
+
+  @media (min-width:760px){
+    .wrap{padding:0 32px}
+    .site-row{flex-direction:row;align-items:center;gap:16px}
+    .site-contact{width:auto}
+    .hero{padding:84px 0 72px}
+    section{padding:66px 0}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .placeholder-grid{grid-template-columns:repeat(3,1fr)}
+    .split{grid-template-columns:1.1fr 0.9fr;gap:48px}
+    .card{padding:26px 24px}
+  }
+  @media (min-width:1000px){
+    .cards{grid-template-columns:repeat(4,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <strong>Sample site.</strong> Built as a demo. Name, fees, timings and photos here are placeholders.
+</div>
+
+<header class="site">
+  <div class="wrap site-row">
+    <div class="brand">
+      <span class="brand-name">Demo Coaching Centre</span>
+      <span class="brand-place">Bhadravathi</span>
+    </div>
+    <div class="site-contact">
+      <a class="site-phone" href="tel:+910000000000">00000 00000</a>
+      <a class="btn" href="https://wa.me/910000000000?text=Hello%2C%20I%20want%20to%20know%20about%20admission%20and%20fees">WhatsApp us</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PU Science, NEET and KCET</p>
+      <h1>Classes for PU Science students in Bhadravathi</h1>
+      <p class="lede">Morning and evening batches for first and second PU, with separate coaching for NEET and KCET. Small batches, weekly tests, and doubt clearing after class.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#fees">See courses and fees</a>
+        <a class="btn btn-quiet" href="#visit">Location and timings</a>
+      </div>
+      <p class="hero-note">Admissions open for the next batch. Call or message on WhatsApp.</p>
+    </div>
+  </div>
+
+  <section id="courses">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we teach</h2>
+        <span class="hint">Sample course list</span>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>I PU Science</h3>
+          <p>Physics, Chemistry, Mathematics and Biology for first PU, aligned with the PU board syllabus.</p>
+          <p class="meta">Full year, 4 subjects</p>
+        </div>
+        <div class="card">
+          <h3>II PU Science</h3>
+          <p>Second PU syllabus with revision tests, previous year papers and board exam practice.</p>
+          <p class="meta">Full year, 4 subjects</p>
+        </div>
+        <div class="card">
+          <h3>NEET</h3>
+          <p>Biology, Physics and Chemistry for NEET, with weekly mock tests and paper discussion.</p>
+          <p class="meta">Two year and one year batches</p>
+        </div>
+        <div class="card">
+          <h3>KCET</h3>
+          <p>KCET preparation with speed practice, previous papers and rank based guidance.</p>
+          <p class="meta">Six month batch</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Fees</h2>
+        <span class="hint">Sample amounts</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Fees are for the full academic year unless stated. Sample figures for this demo.</caption>
+          <thead>
+            <tr><th>Course</th><th>Duration</th><th>Batch</th><th class="num">Fee</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>I PU Science</td><td>12 months</td><td>Morning or evening</td><td class="num">18,000</td></tr>
+            <tr><td>II PU Science</td><td>12 months</td><td>Morning or evening</td><td class="num">20,000</td></tr>
+            <tr><td>NEET (two year)</td><td>24 months</td><td>Evening</td><td class="num">45,000</td></tr>
+            <tr><td>NEET (one year)</td><td>12 months</td><td>Evening</td><td class="num">28,000</td></tr>
+            <tr><td>KCET</td><td>6 months</td><td>Evening</td><td class="num">12,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="timings">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Batch timings</h2>
+        <span class="hint">Sample schedule</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Monday to Saturday. Sunday is test day.</caption>
+          <thead>
+            <tr><th>Batch</th><th>Days</th><th>Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>I PU</td><td>Mon-Sat</td><td>6:30 am to 8:30 am</td></tr>
+            <tr><td>II PU</td><td>Mon-Sat</td><td>4:00 pm to 6:00 pm</td></tr>
+            <tr><td>NEET</td><td>Mon-Sat</td><td>6:00 pm to 8:00 pm</td></tr>
+            <tr><td>KCET</td><td>Mon-Sat</td><td>6:00 pm to 7:30 pm</td></tr>
+            <tr><td>Test and discussion</td><td>Sunday</td><td>9:00 am to 12:00 pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Results and photos</h2>
+        <span class="hint">Placeholders</span>
+      </div>
+      <div class="split">
+        <div>
+          <p class="results-note">This section is where the centre's own results go: student names, the exam, the year and the rank or marks, in a short list. Only what the centre can show.</p>
+          <p class="results-note">No numbers are filled in here on purpose. A page that quotes marks nobody earned is the first thing a parent checks.</p>
+        </div>
+        <div class="placeholder-grid">
+          <div class="ph">Classroom photo</div>
+          <div class="ph">Batch or faculty photo</div>
+          <div class="ph">Results board photo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where we are</h2>
+        <span class="hint">Sample address</span>
+      </div>
+      <div class="split">
+        <div>
+          <ul class="fact-list">
+            <li><span class="k">Address</span><span>2nd Cross, near the old bus stand, Bhadravathi, Karnataka 577301</span></li>
+            <li><span class="k">Landmark</span><span>Above the stationery shop, opposite the bank</span></li>
+            <li><span class="k">Office</span><span>9:00 am to 8:00 pm, Monday to Saturday</span></li>
+            <li><span class="k">Phone</span><span>00000 00000</span></li>
+          </ul>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Bhadravathi%2C%20Karnataka" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+        <div>
+          <p class="results-note">Parents check the location before they call. An address, a landmark and a map link that opens in one tap saves that phone call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="enquire">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Ask about the next batch</h2>
+        <p>Message us on WhatsApp with the course and the student's current class. We will reply with the batch timing and the fee.</p>
+        <p class="wa-note">Sample button. On the live site this opens WhatsApp with the message already typed.</p>
+      </div>
+      <a class="btn" href="https://wa.me/910000000000?text=Hello%2C%20I%20want%20to%20know%20about%20admission%20and%20fees">Message on WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>Demo Coaching Centre, Bhadravathi. Sample page.</span>
+    <span>Every detail on this page is a placeholder.</span>
+  </div>
+</footer>
+
+</body>
+</html>
